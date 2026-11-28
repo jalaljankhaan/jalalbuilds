@@ -131,11 +131,11 @@ export function Blog() {
     <section id="blog" className="scroll-mt-24 bg-white px-6 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
             From the Blog
           </h2>
           <p className="mt-4 text-base text-slate-500 sm:text-lg">
-            Technical write-ups, tutorials, and lessons learned from building mobile apps.
+            Technical write-ups and lessons from shipping Android and Flutter apps.
           </p>
         </header>
 

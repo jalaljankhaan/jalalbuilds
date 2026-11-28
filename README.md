@@ -1,6 +1,6 @@
-## jalalbuilds
+## J Nova Systems
 
-Personal branding site for Jalal, built with Next.js (App Router), TypeScript, Tailwind CSS, and Cloudflare D1. Hosted on Cloudflare Workers via OpenNext.
+Company site for J Nova Systems, built with Next.js (App Router), TypeScript, Tailwind CSS, and Cloudflare D1. Hosted on Cloudflare Workers via OpenNext.
 
 ### Tech stack
 

@@ -130,11 +130,12 @@ export function Projects() {
     <section id="projects" className="scroll-mt-24 bg-white px-6 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
             My Portfolio Projects
           </h2>
           <p className="mt-4 text-base text-slate-500 sm:text-lg">
-            A selection of mobile applications I&apos;ve crafted for clients and personal projects.
+            Mobile apps crafted for clients and personal builds — watch the stage fan into
+            selected builds from the stage.
           </p>
         </header>
 

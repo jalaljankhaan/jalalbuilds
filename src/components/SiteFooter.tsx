@@ -22,7 +22,7 @@ function normalizeEnvUrl(value: string | undefined): string | null {
 }
 
 function iconClass() {
-  return "h-5 w-5 text-slate-500 transition-colors hover:text-indigo-600";
+  return "h-5 w-5 text-slate-500 transition-colors hover:text-brand-300";
 }
 
 function LinkedInIcon() {
@@ -107,10 +107,10 @@ export function SiteFooter() {
   }>;
 
   return (
-    <footer className="border-t border-slate-100">
+    <footer className="relative z-10 border-t border-white/10 bg-[#07090d]">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-5 sm:flex-row sm:gap-0">
-        <p className="text-xs text-slate-400">
-          &copy; {new Date().getFullYear()} Jalal Builds
+        <p className="text-xs text-slate-500">
+          &copy; {new Date().getFullYear()} J Nova Systems
         </p>
         {items.length > 0 ? (
           <nav aria-label="Social links" className="flex flex-wrap items-center justify-center gap-4">
@@ -120,7 +120,7 @@ export function SiteFooter() {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex rounded-lg p-1.5 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
+                className="inline-flex rounded-lg p-1.5 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
                 aria-label={label}
               >
                 <Icon />

@@ -7,12 +7,12 @@ type SiteShellProps = {
   children: ReactNode;
 };
 
-/** Client shell: nav + main. Footer is a separate server component in root layout. */
+/** Client shell: floating nav + main. Footer stays in root layout. */
 export function SiteShell({ children }: SiteShellProps) {
   return (
     <>
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main className="relative flex-1">{children}</main>
     </>
   );
 }

@@ -1,78 +1,101 @@
 "use client";
 
 import { useState } from "react";
+import {
+  closePanel,
+  setActivePanel,
+  useActivePanel,
+  type PanelId,
+} from "./stage-3d/panelStore";
 
-const NAV_ITEMS = [
-  { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
-  { label: "Blog", href: "#blog" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-] as const;
+const NAV_ITEMS: { label: string; panel: PanelId | null }[] = [
+  { label: "Home", panel: null },
+  { label: "Projects", panel: "projects" },
+  { label: "Services", panel: "services" },
+  { label: "Blog", panel: "blog" },
+  { label: "About", panel: "about" },
+  { label: "Contact", panel: "contact" },
+];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const active = useActivePanel();
 
-  const scrollTo = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+  const go = (panel: PanelId | null) => {
+    if (panel == null) closePanel();
+    else setActivePanel(panel);
     setMobileOpen(false);
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-lg">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 sm:px-8">
-        {/* Logo */}
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-5">
+      <nav className="pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full border border-white/10 bg-[#07090d]/70 px-5 py-2.5 shadow-[0_8px_40px_rgb(0_0_0/0.35)] backdrop-blur-xl sm:px-6">
         <button
           type="button"
-          onClick={() => scrollTo("#home")}
-          className="text-lg font-bold tracking-tight bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent transition-opacity hover:opacity-80"
+          onClick={() => go(null)}
+          className="font-[family-name:var(--font-display)] text-base font-semibold tracking-tight text-white transition-opacity hover:opacity-80"
         >
-          Jalal Builds
+          J Nova Systems
         </button>
 
-        {/* Desktop links */}
-        <ul className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.href}>
-              <button
-                type="button"
-                onClick={() => scrollTo(item.href)}
-                className="transition-colors hover:text-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
-              >
-                {item.label}
-              </button>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-6 text-sm font-medium text-slate-400 md:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive =
+              item.panel == null ? active == null : active === item.panel;
+            return (
+              <li key={item.label}>
+                <button
+                  type="button"
+                  onClick={() => go(item.panel)}
+                  className={`rounded-sm transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-brand-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60 ${
+                    isActive ? "text-brand-300" : ""
+                  }`}
+                >
+                  {item.label}
+                </button>
+              </li>
+            );
+          })}
         </ul>
 
-        {/* Mobile toggle */}
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-500 md:hidden"
+          className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-300 md:hidden"
           onClick={() => setMobileOpen((o) => !o)}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
         >
-          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {mobileOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
+          <span className="sr-only">Menu</span>
+          <span
+            className={`absolute h-0.5 w-4 bg-current transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              mobileOpen ? "translate-y-0 rotate-45" : "-translate-y-1.5"
+            }`}
+          />
+          <span
+            className={`absolute h-0.5 w-4 bg-current transition-opacity duration-300 ${
+              mobileOpen ? "opacity-0" : "opacity-100"
+            }`}
+          />
+          <span
+            className={`absolute h-0.5 w-4 bg-current transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              mobileOpen ? "translate-y-0 -rotate-45" : "translate-y-1.5"
+            }`}
+          />
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-slate-100 bg-white px-6 pb-4 pt-2 md:hidden">
+        <div className="pointer-events-auto absolute inset-x-4 top-[4.5rem] rounded-3xl border border-white/10 bg-[#0b0e14]/95 p-4 backdrop-blur-2xl md:hidden">
           <ul className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
+            {NAV_ITEMS.map((item, i) => (
+              <li key={item.label}>
                 <button
                   type="button"
-                  onClick={() => scrollTo(item.href)}
-                  className="block w-full rounded-lg px-4 py-3 text-left text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-indigo-600"
+                  onClick={() => go(item.panel)}
+                  className="block w-full rounded-2xl px-4 py-3 text-left text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-brand-300"
+                  style={{
+                    animation: `fade-in-up 0.5s cubic-bezier(0.32,0.72,0,1) ${i * 60}ms both`,
+                  }}
                 >
                   {item.label}
                 </button>

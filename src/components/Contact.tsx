@@ -176,12 +176,12 @@ export function Contact() {
         style={{ animation: "fade-in-up 0.7s ease-out both" }}
       >
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
             Let&apos;s Build Your App
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg">
-            Have a project in mind? Let&apos;s discuss how we can bring your mobile app
-            vision to life.
+            Have a project in mind? Share timeline, goals, and constraints — and we&apos;ll
+            bring the mobile app to life.
           </p>
         </div>
 

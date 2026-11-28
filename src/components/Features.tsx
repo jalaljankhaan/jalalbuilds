@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -83,12 +83,12 @@ export function Features() {
       >
         {/* Heading */}
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
-            My Development Approach
+          <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+            Services
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg">
-            Combining technical expertise with modern best practices to deliver
-            exceptional mobile experiences.
+            Native Android, cross-platform Flutter, and full-cycle delivery —
+            product engineering from concept to ship.
           </p>
         </div>
 
@@ -104,7 +104,7 @@ export function Features() {
               }`}
               style={{ transitionDelay: section.visible ? `${(i + 1) * 100}ms` : "0ms" }}
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 text-white">
+              <span className="feature-icon flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-700 text-white">
                 {feature.icon}
               </span>
               <h3 className="mt-5 text-lg font-semibold text-slate-900">

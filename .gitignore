@@ -49,3 +49,10 @@ cloudflare-env.d.ts
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/.idea/.gitignore
+/.21st/design.json
+/.21st/DESIGN.md
+/.idea/jalalbuilds.iml
+/.idea/misc.xml
+/.idea/modules.xml
+/.idea/vcs.xml

@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Syne, DM_Sans } from "next/font/google";
 import "./globals.css";
-import { SiteFooter } from "../components/SiteFooter";
 import { SiteShell } from "../components/SiteShell";
 
-const inter = Inter({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-display",
+  weight: ["500", "600", "700"],
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Jalal Builds",
-  description: "Personal branding site for Jalal – building in public.",
+  title: "J Nova Systems",
+  description:
+    "Product engineering partner for web, mobile, SaaS, UI/UX, APIs, and cloud delivery.",
 };
 
 export default function RootLayout({
@@ -20,11 +27,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className={inter.className}>
-        <div className="flex min-h-screen flex-col bg-white text-slate-900">
+    <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
+      <body className="font-[family-name:var(--font-sans)]">
+        <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#07090d] text-slate-100">
           <SiteShell>{children}</SiteShell>
-          <SiteFooter />
         </div>
       </body>
     </html>
