@@ -50,8 +50,8 @@ function Hotspot({ panel, position, rotation = [0, 0, 0], children }: HotspotPro
   useFrame((state) => {
     if (!ref.current) return;
     const t = state.clock.elapsedTime;
-    ref.current.position.y = baseY + Math.sin(t * 0.7 + position[0]) * 0.04;
-    const s = hovered ? 1.06 : 1;
+    ref.current.position.y = baseY + Math.sin(t * 0.7 + position[0]) * 0.035;
+    const s = hovered ? 1.05 : 1;
     ref.current.scale.x += (s - ref.current.scale.x) * 0.12;
     ref.current.scale.y = ref.current.scale.x;
     ref.current.scale.z = ref.current.scale.x;
@@ -83,17 +83,17 @@ function Hotspot({ panel, position, rotation = [0, 0, 0], children }: HotspotPro
     >
       {children}
       <Html
-        position={[0, 1.15, 0]}
+        position={[0, 1.05, 0]}
         center
-        distanceFactor={8}
+        distanceFactor={7.5}
         style={{
           pointerEvents: "none",
-          opacity: hovered ? 1 : 0.55,
+          opacity: hovered ? 1 : 0,
           transition: "opacity 200ms ease",
           whiteSpace: "nowrap",
         }}
       >
-        <span className="rounded-full border border-white/15 bg-[#07090d]/75 px-3 py-1 text-[11px] font-medium tracking-wide text-brand-200 backdrop-blur-md">
+        <span className="rounded-full border border-white/20 bg-[#080a0e] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#e4c49a] shadow-[0_8px_24px_rgb(0_0_0/0.45)]">
           {PANEL_LABELS[panel]}
         </span>
       </Html>
@@ -104,48 +104,48 @@ function Hotspot({ panel, position, rotation = [0, 0, 0], children }: HotspotPro
 function ProceduralHotspots() {
   return (
     <>
-      <Hotspot panel="projects" position={[1.2, 0.2, 0.35]}>
-        <Phone idle={false} screenColor="#d4a574" scale={0.95} />
+      <Hotspot panel="projects" position={[0.35, 0.25, 0.3]}>
+        <Phone idle={false} screenColor="#d4a574" scale={0.9} />
       </Hotspot>
-      <Hotspot panel="services" position={[-1.4, -0.1, 0.2]} rotation={[0.05, 0.35, 0]}>
-        <Phone idle={false} screenColor="#e8d0ad" scale={0.75} />
+      <Hotspot panel="services" position={[-1.0, 0.05, 0.1]} rotation={[0.05, 0.35, 0]}>
+        <Phone idle={false} screenColor="#e8d0ad" scale={0.7} />
       </Hotspot>
-      <Hotspot panel="contact" position={[1.7, -0.45, 0.55]} rotation={[0.1, -0.4, 0.1]}>
-        <Phone idle={false} screenColor="#c4925a" scale={0.55} />
+      <Hotspot panel="contact" position={[1.15, -0.35, 0.4]} rotation={[0.1, -0.35, 0.08]}>
+        <Phone idle={false} screenColor="#c4925a" scale={0.5} />
       </Hotspot>
     </>
   );
 }
 
-/** Static device composition — click a device to open its panel. */
+/** Devices centered in the stage column (right pane). */
 export function DeviceStage() {
   return (
     <ModelErrorBoundary fallback={<ProceduralHotspots />}>
       <Suspense fallback={<ProceduralHotspots />}>
-        <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.18}>
-          <Hotspot panel="projects" position={[1.2, 0.2, 0.4]}>
-            <SmartphoneModel size={14} rotation={[0.05, 0.05, 0]} screenColor="#d4a574" />
+        <Float speed={1.05} rotationIntensity={0.06} floatIntensity={0.15}>
+          <Hotspot panel="projects" position={[0.45, 0.2, 0.35]}>
+            <SmartphoneModel size={13} rotation={[0.04, 0.08, 0]} screenColor="#d4a574" />
           </Hotspot>
         </Float>
 
-        <Hotspot panel="services" position={[-1.4, -0.05, 0.25]} rotation={[0.04, 0.2, 0]}>
-          <TabletModel size={5.6} screenColor="#e8d0ad" />
+        <Hotspot panel="services" position={[-1.15, 0.0, 0.15]} rotation={[0.03, 0.25, 0]}>
+          <TabletModel size={5.2} screenColor="#e8d0ad" />
         </Hotspot>
 
-        <Hotspot panel="about" position={[0.35, -0.15, 0.9]} rotation={[0.08, -0.15, 0]}>
-          <LaptopModel size={4.6} screenColor="#d4a574" />
+        <Hotspot panel="about" position={[0.05, -0.25, 0.85]} rotation={[0.1, -0.12, 0]}>
+          <LaptopModel size={4.2} screenColor="#d4a574" />
         </Hotspot>
 
-        <Hotspot panel="blog" position={[-0.85, 0.1, -0.2]} rotation={[0, 0.3, 0]}>
-          <MonitorModel size={2.6} screenColor="#e8d0ad" />
+        <Hotspot panel="blog" position={[-0.55, 0.35, -0.35]} rotation={[0, 0.28, 0]}>
+          <MonitorModel size={2.35} screenColor="#e8d0ad" />
         </Hotspot>
 
-        <Hotspot panel="contact" position={[1.65, -0.4, 0.75]} rotation={[0.12, 0.4, 0.1]}>
-          <HeadphonesModel size={3.6} />
+        <Hotspot panel="contact" position={[1.35, -0.45, 0.55]} rotation={[0.1, 0.35, 0.08]}>
+          <HeadphonesModel size={3.2} />
         </Hotspot>
 
-        <Hotspot panel="contact" position={[-1.75, -0.75, 0.45]} rotation={[0, 0.5, 0]}>
-          <SpeakerModel size={5.2} />
+        <Hotspot panel="contact" position={[-1.45, -0.7, 0.35]} rotation={[0, 0.45, 0]}>
+          <SpeakerModel size={4.6} />
         </Hotspot>
       </Suspense>
     </ModelErrorBoundary>

@@ -12,14 +12,16 @@
   --color-brand-800: #523724;
   --color-brand-900: #3a271a;
   --color-brand-accent: #d4a574;
+  --color-background: #07090d;
+  --color-foreground: #e2e8f0;
+  --color-muted-foreground: #94a3b8;
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
 body {
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
 }
 
 body {
@@ -43,13 +45,14 @@ body {
 
 /* —— Panel sheet theme (dark overrides for section components) —— */
 .stage-panel-scroll {
-  color: #e2e8f0;
+  color: #e8edf5;
+  background: #0c0f15;
 }
 
 .stage-panel-scroll section {
   background: transparent !important;
   border-color: transparent !important;
-  padding-top: 1.25rem !important;
+  padding-top: 1.5rem !important;
   padding-bottom: 2rem !important;
   scroll-margin-top: 0 !important;
 }

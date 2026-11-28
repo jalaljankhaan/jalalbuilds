@@ -28,10 +28,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
-      <body className="font-[family-name:var(--font-sans)]">
-        <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#07090d] text-slate-100">
-          <SiteShell>{children}</SiteShell>
-        </div>
+      <body className="font-[family-name:var(--font-sans)] bg-[#080a0e] text-slate-100">
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

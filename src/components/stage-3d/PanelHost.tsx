@@ -28,7 +28,7 @@ function PanelBody({ id }: { id: PanelId }) {
       return (
         <>
           <Contact />
-          <div className="px-6 pb-8">
+          <div className="border-t border-white/10 px-6 pb-8 pt-4">
             <SiteFooter />
           </div>
         </>
@@ -36,6 +36,19 @@ function PanelBody({ id }: { id: PanelId }) {
     default:
       return null;
   }
+}
+
+function CloseIcon() {
+  return (
+    <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden>
+      <path
+        d="M4 4l8 8M12 4L4 12"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
 }
 
 export function PanelHost({ children }: { children?: ReactNode }) {
@@ -49,15 +62,11 @@ export function PanelHost({ children }: { children?: ReactNode }) {
       if (e.key === "Escape") closePanel();
     };
     window.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    // Focus close button / panel
     const t = window.setTimeout(() => {
       panelRef.current?.querySelector<HTMLElement>("button[data-panel-close]")?.focus();
     }, 40);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
       window.clearTimeout(t);
     };
   }, [open, active]);
@@ -75,7 +84,7 @@ export function PanelHost({ children }: { children?: ReactNode }) {
         <button
           type="button"
           tabIndex={open ? 0 : -1}
-          className="absolute inset-0 bg-black/55 backdrop-blur-[2px]"
+          className="absolute inset-0 bg-black/70"
           aria-label="Close panel"
           onClick={() => closePanel()}
         />
@@ -85,22 +94,24 @@ export function PanelHost({ children }: { children?: ReactNode }) {
           role="dialog"
           aria-modal="true"
           aria-label={active ? PANEL_LABELS[active] : undefined}
-          className={`absolute inset-x-0 bottom-0 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#0b0e14]/95 shadow-[0_-20px_60px_rgb(0_0_0/0.45)] backdrop-blur-2xl transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-[min(34rem,92vw)] md:rounded-none md:rounded-l-3xl md:border-y-0 md:border-r-0 ${
-            open ? "translate-y-0 md:translate-x-0" : "translate-y-full md:translate-y-0 md:translate-x-full"
+          className={`absolute inset-x-0 bottom-0 flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[1.75rem] border border-white/12 bg-[#0c0f15] shadow-[0_-24px_80px_rgb(0_0_0/0.65)] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] md:inset-y-3 md:right-3 md:left-auto md:max-h-none md:w-[min(36rem,calc(100vw-1.5rem))] md:rounded-[1.5rem] ${
+            open
+              ? "translate-y-0 md:translate-x-0"
+              : "translate-y-full md:translate-y-0 md:translate-x-[110%]"
           }`}
         >
-          <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
-            <p className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-wide text-white">
+          <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4">
+            <p className="font-[family-name:var(--font-display)] text-base font-semibold tracking-tight text-white">
               {active ? PANEL_LABELS[active] : ""}
             </p>
             <button
               type="button"
               data-panel-close
               onClick={() => closePanel()}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-300 transition-colors hover:border-white/25 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-slate-200 transition-colors hover:border-white/30 hover:bg-white/5 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a574]/60"
               aria-label="Close"
             >
-              ✕
+              <CloseIcon />
             </button>
           </div>
           <div className="stage-panel-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain">

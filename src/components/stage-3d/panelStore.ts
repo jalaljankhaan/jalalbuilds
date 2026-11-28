@@ -8,11 +8,11 @@ export type FocusPoint = { x: number; y: number; z: number };
 
 /** Default camera look-at when a panel opens from nav (matches DeviceStage layout). */
 export const PANEL_FOCUS: Record<PanelId, FocusPoint> = {
-  projects: { x: 1.15, y: 0.25, z: 0.4 },
-  services: { x: -1.35, y: -0.05, z: 0.25 },
-  about: { x: 0.35, y: -0.05, z: 0.85 },
-  blog: { x: -0.85, y: 0.15, z: -0.15 },
-  contact: { x: 1.55, y: -0.35, z: 0.7 },
+  projects: { x: 0.45, y: 0.2, z: 0.35 },
+  services: { x: -1.15, y: 0.0, z: 0.15 },
+  about: { x: 0.05, y: -0.25, z: 0.85 },
+  blog: { x: -0.55, y: 0.35, z: -0.35 },
+  contact: { x: 1.35, y: -0.45, z: 0.55 },
 };
 
 export const PANEL_LABELS: Record<PanelId, string> = {
