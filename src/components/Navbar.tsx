@@ -22,6 +22,19 @@ export function Navbar() {
   const active = useActivePanel();
 
   const go = (panel: PanelId | null) => {
+    if (panel === "contact") {
+      const contact = document.getElementById("contact");
+      if (contact) {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: "smooth",
+        });
+      } else {
+        setActivePanel("contact");
+      }
+      setMobileOpen(false);
+      return;
+    }
     if (panel == null) closePanel();
     else setActivePanel(panel);
     setMobileOpen(false);
