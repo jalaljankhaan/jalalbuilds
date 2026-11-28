@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   closePanel,
   setActivePanel,
@@ -8,35 +10,70 @@ import {
   type PanelId,
 } from "./stage-3d/panelStore";
 
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 const NAV_ITEMS: { label: string; panel: PanelId | null }[] = [
   { label: "Home", panel: null },
-  { label: "Projects", panel: "projects" },
   { label: "Services", panel: "services" },
-  { label: "Blog", panel: "blog" },
-  { label: "About", panel: "about" },
   { label: "Contact", panel: "contact" },
 ];
+
+function scrollToCinematicLabel(label: string) {
+  const st = ScrollTrigger.getById("cinematic-hero");
+  const animation = st?.animation;
+  if (!st || !animation) {
+    document.getElementById(label)?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  const timeline = animation as gsap.core.Timeline;
+  const labelTime = timeline.labels[label];
+  if (typeof labelTime !== "number") {
+    document.getElementById(label)?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  const duration = timeline.duration();
+  const progress = duration > 0 ? labelTime / duration : 0;
+  const top = st.start + (st.end - st.start) * progress;
+  window.scrollTo({ top, behavior: "smooth" });
+}
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const active = useActivePanel();
 
   const go = (panel: PanelId | null) => {
+    if (panel == null) {
+      closePanel();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setMobileOpen(false);
+      return;
+    }
+
+    if (panel === "services") {
+      setActivePanel("services");
+      scrollToCinematicLabel("services");
+      setMobileOpen(false);
+      return;
+    }
+
     if (panel === "contact") {
+      setActivePanel("contact");
       const contact = document.getElementById("contact");
       if (contact) {
         window.scrollTo({
           top: document.documentElement.scrollHeight,
           behavior: "smooth",
         });
-      } else {
-        setActivePanel("contact");
       }
       setMobileOpen(false);
       return;
     }
-    if (panel == null) closePanel();
-    else setActivePanel(panel);
+
+    setActivePanel(panel);
     setMobileOpen(false);
   };
 

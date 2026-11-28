@@ -343,6 +343,7 @@ export function CinematicHero({
 
       const scrollTl = gsap.timeline({
         scrollTrigger: {
+          id: "cinematic-hero",
           trigger: containerRef.current,
           start: "top top",
           end: "+=7000",
@@ -490,6 +491,7 @@ export function CinematicHero({
           },
           "<",
         )
+        .addLabel("services")
         .to({}, { duration: 2.5 })
         .set(".hero-text-wrapper", { autoAlpha: 0 })
         .set(".cta-wrapper", { autoAlpha: 1 })
@@ -600,6 +602,7 @@ export function CinematicHero({
 
             {/* 2. MIDDLE: Website + Tablet + Mobile cluster */}
             <div
+              id="services"
               className="mockup-scroll-wrapper order-2 z-10 relative flex h-[400px] w-full items-center justify-center lg:order-2 lg:h-[620px]"
               style={{ perspective: "1400px" }}
             >
